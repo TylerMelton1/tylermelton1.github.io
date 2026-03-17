@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Tyler Melton</title>
+  <meta name="description" content="Level design and game design projects by Tyler Melton.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === PAGE HEADER === */
+    .page-hd {
+      padding: 4.5rem 0 3rem;
+    }
+
+    .page-hd__eye {
+      font-family: var(--font-px);
+      font-size: 7px;
+      color: var(--cyan);
+      letter-spacing: 5px;
+      display: block;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      animation: fade-in 0.5s ease 0.1s forwards;
+    }
+
+    .page-hd__title {
+      font-size: clamp(22px, 4.5vw, 52px);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fade-up 0.6s ease 0.2s forwards;
+    }
+
+    .page-hd__desc {
+      font-size: 13px;
+      color: var(--dim);
+      max-width: 520px;
+      opacity: 0;
+      animation: fade-up 0.6s ease 0.35s forwards;
+    }
+
+    /* === FILTERS === */
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fade-up 0.6s ease 0.45s forwards;
+    }
+
+    .filter-btn {
+      font-family: var(--font-px);
+      font-size: 7px;
+      letter-spacing: 1px;
+      padding: 9px 16px;
+      border: 1px solid var(--border-b);
+      background: transparent;
+      color: var(--dim);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0,229,255,.05);
+    }
+
+    .filter-btn.active {
+      box-shadow: 0 0 10px rgba(0,229,255,.2);
+    }
+
+    /* === PROJECT GRID === */
+    .projects-section { padding-bottom: 6rem; }
+
+    .project-card {
+      opacity: 0;
+      animation: fade-up 0.5s ease forwards;
+    }
+
+    .project-card.hidden {
+      display: none !important;
+    }
+
+    /* WIP badge */
+    .wip {
+      display: inline-block;
+      font-family: var(--font-px);
+      font-size: 6px;
+      padding: 2px 6px;
+      background: rgba(255,230,0,.08);
+      border: 1px solid rgba(255,230,0,.35);
+      color: var(--yellow);
+      margin-left: 8px;
+      letter-spacing: 1px;
+      vertical-align: middle;
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 4rem;
+      border: 1px dashed var(--border-b);
+    }
+
+    .empty-state.visible { display: block; }
+
+    .empty-state p {
+      font-family: var(--font-px);
+      font-size: 8px;
+      color: var(--dim);
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">
+      <span class="nav__brand-accent">[</span>TM<span class="nav__brand-accent">]</span>
+    </a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="projects.html" class="active">PROJECTS</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Toggle menu" onclick="document.getElementById('navLinks').classList.toggle('open')">≡</button>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="wrap">
+
+    <!-- Page Header -->
+    <header class="page-hd">
+      <span class="page-hd__eye">// MY WORK</span>
+      <h1 class="page-hd__title">ALL PROJECTS</h1>
+      <p class="page-hd__desc">Level design and game design work spanning multiple engines, genres, and stages of production.</p>
+    </header>
+
+    <!-- Filter Tabs -->
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="level-design">LEVEL DESIGN</button>
+      <button class="filter-btn" data-filter="game-design">GAME DESIGN</button>
+      <button class="filter-btn" data-filter="concept">CONCEPT &amp; ART</button>
+    </div>
+
+    <!-- Projects Grid -->
+    <section class="projects-section">
+      <div class="grid-3" id="projectGrid">
+
+        <!-- NEON DISTRICT -->
+        <article class="card project-card" data-category="level-design" style="animation-delay:.06s;">
+          <div class="card__stripe stripe-c"></div>
+          <div class="card__img img-1">
+            <span class="card__img-label">NEON<br>DISTRICT</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Neon District</h3>
+            <p class="card__desc">Open-world cyberpunk city designed in Unreal Engine 5. Environmental storytelling, vertical space utilization, and player-driven navigation across four distinct districts.</p>
+            <div class="card__tags">
+              <span class="tag tag-c">LEVEL DESIGN</span>
+              <span class="tag tag-g">UE5</span>
+              <span class="tag tag-p">OPEN WORLD</span>
+            </div>
+          </div>
+          <div class="card__foot">
+            <span class="card__engine">UNREAL ENGINE 5</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <!-- ECHOES OF THE VALE -->
+        <article class="card project-card" data-category="level-design" style="animation-delay:.13s;">
+          <div class="card__stripe stripe-g"></div>
+          <div class="card__img img-2">
+            <span class="card__img-label">ECHOES<br>OF THE VALE</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Echoes of the Vale</h3>
+            <p class="card__desc">Senior capstone RPG. Designed interconnected dungeon layouts with emphasis on encounter pacing, environmental rewards, and player discovery loops.</p>
+            <div class="card__tags">
+              <span class="tag tag-c">LEVEL DESIGN</span>
+              <span class="tag tag-g">UNITY</span>
+              <span class="tag tag-y">RPG / DUNGEON</span>
+            </div>
+          </div>
+          <div class="card__foot">
+            <span class="card__engine">UNITY</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <!-- SECTOR SEVEN -->
+        <article class="card project-card" data-category="level-design" style="animation-delay:.20s;">
+          <div class="card__stripe stripe-p"></div>
+          <div class="card__img img-3">
+            <span class="card__img-label">SECTOR<br>SEVEN</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Sector Seven</h3>
+            <p class="card__desc">Competitive FPS arena with balanced sightlines and power-position control. Designed and iterated across 40+ playtests with documented feedback cycles.</p>
+            <div class="card__tags">
+              <span class="tag tag-p">FPS / ARENA</span>
+              <span class="tag tag-c">MULTIPLAYER</span>
+              <span class="tag tag-g">UE5</span>
+            </div>
+          </div>
+          <div class="card__foot">
+            <span class="card__engine">UNREAL ENGINE 5</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <!-- GRIDLOCK -->
+        <article class="card project-card" data-category="game-design" style="animation-delay:.27s;">
+          <div class="card__stripe stripe-y"></div>
+          <div class="card__img img-5">
+            <span class="card__img-label">GRIDLOCK</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Gridlock <span class="wip">WIP</span></h3>
+            <p class="card__desc">Puzzle-racing hybrid prototype. Designed core movement mechanics, grid-based track system, and a progression loop with custom Unity tooling.</p>
+            <div class="card__tags">
+              <span class="tag tag-y">GAME DESIGN</span>
+              <span class="tag tag-g">UNITY</span>
+              <span class="tag tag-u">PROTOTYPE</span>
+            </div>
+          </div>
+          <div class="card__foot">
+            <span class="card__engine">UNITY</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <!-- PIXEL DYNASTY -->
+        <article class="card project-card" data-category="game-design" style="animation-delay:.34s;">
+          <div class="card__stripe stripe-u"></div>
+          <div class="card__img img-4">
+            <span class="card__img-label">PIXEL<br>DYNASTY</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Pixel Dynasty</h3>
+            <p class="card__desc">Turn-based strategy prototype with procedural hex-grid map generation. Designed faction mechanics, tech trees, and three handcrafted campaign scenarios.</p>
+            <div class="card__tags">
+              <span class="tag tag-u">STRATEGY</span>
+              <span class="tag tag-y">GAME DESIGN</span>
+              <span class="tag tag-g">GODOT</span>
+            </div>
+          </div>
+          <div class="card__foot">
+            <span class="card__engine">GODOT</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <!-- LIMINAL -->
+        <article class="card project-card" data-category="level-design" style="animation-delay:.41s;">
+          <div class="card__stripe stripe-p"></div>
+          <div class="card__img img-6">
+            <span class="card__img-label">LIMINAL</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Liminal</h3>
+            <p class="card__desc">Atmospheric horror with sound-reactive environment design. Geometry and lighting used as primary narrative tools to guide player emotion without explicit direction.</p>
+            <div class="card__tags">
+              <span class="tag tag-p">HORROR</span>
+              <span class="tag tag-c">ATMOSPHERE</span>
+              <span class="tag tag-g">UE5</span>
+            </div>
+          </div>
+          <div class="card__foot">
+            <span class="card__engine">UNREAL ENGINE 5</span>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <!-- CONCEPT INSTAGRAM CARD -->
+        <article class="card project-card" data-category="concept" style="animation-delay:.48s;">
+          <div class="card__stripe stripe-c"></div>
+          <div class="card__img" style="background: linear-gradient(135deg,#04080c,#061218,#040a10);">
+            <!-- UPDATE: Add your Instagram handle in the label below -->
+            <span class="card__img-label" style="color: var(--cyan); text-shadow: var(--gc);">CONCEPT<br>ARCHIVE</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Concept &amp; Illustration Archive</h3>
+            <p class="card__desc">Ongoing digital illustration series exploring worlds I want to build. Characters, environments, and concept studies posted regularly on Instagram.</p>
+            <div class="card__tags">
+              <span class="tag tag-c">CONCEPT ART</span>
+              <span class="tag tag-p">ILLUSTRATION</span>
+              <span class="tag tag-y">WORLDBUILDING</span>
+            </div>
+          </div>
+          <div class="card__foot">
+            <!-- UPDATE: Replace # with your Instagram URL -->
+            <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener" class="card__engine" style="color: var(--cyan);">VIEW ON INSTAGRAM</a>
+            <span class="card__arrow">→</span>
+          </div>
+        </article>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="emptyState">
+          <p>// NO PROJECTS IN THIS CATEGORY YET //</p>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p class="footer__text">
+    TYLER MELTON © 2025 &nbsp;—&nbsp; BUILT WITH <span class="heart">♥</span> &amp; SPACE MONO
+  </p>
+</footer>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards      = document.querySelectorAll('.project-card');
+  const empty      = document.getElementById('emptyState');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const f = btn.dataset.filter;
+      let visible = 0;
+
+      cards.forEach(c => {
+        const show = f === 'all' || c.dataset.category === f;
+        c.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      empty.classList.toggle('visible', visible === 0);
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tyler Melton — Game Designer</title>
+  <meta name="description" content="Portfolio of Tyler Melton, a game designer specializing in level design and digital illustration.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === HERO === */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero__glow {
+      position: absolute;
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(0,229,255,.065) 0%, transparent 68%);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+
+    .hero__glow-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(ellipse, rgba(255,45,120,.04) 0%, transparent 70%);
+      top: 30%; left: 70%;
+      pointer-events: none;
+    }
+
+    /* Floating pixel dots */
+    .dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--cyan);
+      animation: pixel-float 5s ease-in-out infinite;
+    }
+    .dot.p { background: var(--pink); }
+    .dot.g { background: var(--green); }
+    .dot.y { background: var(--yellow); }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      padding: 0 1rem;
+    }
+
+    .hero__eyebrow {
+      font-family: var(--font-px);
+      font-size: 8px;
+      color: var(--cyan);
+      letter-spacing: 5px;
+      margin-bottom: 2.5rem;
+      display: block;
+      opacity: 0;
+      animation: fade-in 0.6s ease 0.3s forwards;
+    }
+
+    .hero__title {
+      font-size: clamp(26px, 5.5vw, 68px);
+      color: var(--bright);
+      letter-spacing: .08em;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      text-shadow:
+        0 0 40px rgba(0,229,255,.3),
+        0 0 80px rgba(0,229,255,.15);
+      opacity: 0;
+      animation: fade-up 0.8s ease 0.5s forwards;
+    }
+
+    .hero__title::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: var(--pink);
+      animation: glitch-1 6s infinite;
+    }
+
+    .hero__title::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      color: var(--cyan);
+      animation: glitch-2 6s infinite;
+    }
+
+    .hero__sub {
+      font-family: var(--font-mo);
+      font-size: clamp(13px, 1.5vw, 16px);
+      color: var(--text);
+      margin-bottom: 3rem;
+      min-height: 28px;
+      opacity: 0;
+      animation: fade-up 0.8s ease 0.85s forwards;
+    }
+
+    .hero__sub .prefix {
+      color: var(--dim);
+      margin-right: 6px;
+    }
+
+    .hero__cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fade-up 0.8s ease 1.1s forwards;
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fade-in 1s ease 2s forwards;
+    }
+
+    .scroll-hint__txt {
+      font-family: var(--font-px);
+      font-size: 6px;
+      letter-spacing: 3px;
+      color: var(--dim);
+    }
+
+    .scroll-hint__line {
+      width: 1px;
+      height: 42px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: pulse-line 2s ease-in-out infinite;
+    }
+
+    /* === FEATURED SECTION === */
+    .featured {
+      padding: 7rem 0 5rem;
+    }
+
+    .featured__hd {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .featured__hd .sl { margin-bottom: 0; flex: 1; }
+
+    /* === STATS === */
+    .stats {
+      padding: 0 0 6rem;
+    }
+
+    .stats__grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .stat {
+      background: var(--card);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat:last-child { border-right: none; }
+    .stat:hover { background: var(--card-hover); }
+
+    .stat::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+    .stat:hover::before { transform: scaleX(1); }
+
+    .stat__num {
+      font-family: var(--font-px);
+      font-size: clamp(22px, 3vw, 36px);
+      color: var(--cyan);
+      text-shadow: var(--gc);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat__lbl {
+      font-family: var(--font-px);
+      font-size: 6px;
+      color: var(--dim);
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .stats__grid { grid-template-columns: repeat(2,1fr); }
+      .stat { border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">
+      <span class="nav__brand-accent">[</span>TM<span class="nav__brand-accent">]</span>
+    </a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html" class="active">HOME</a></li>
+      <li><a href="projects.html">PROJECTS</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Toggle menu" onclick="document.getElementById('navLinks').classList.toggle('open')">≡</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="hero__glow-2" aria-hidden="true"></div>
+
+  <div aria-hidden="true">
+    <div class="dot"   style="top:17%; left:11%; animation-delay:0s;    animation-duration:5.3s;"></div>
+    <div class="dot p" style="top:66%; left:83%; animation-delay:1.4s; animation-duration:4.8s;"></div>
+    <div class="dot g" style="top:79%; left:22%; animation-delay:0.8s; animation-duration:6.1s;"></div>
+    <div class="dot"   style="top:29%; left:76%; animation-delay:2.1s; animation-duration:5.6s;"></div>
+    <div class="dot p" style="top:51%; left:6%;  animation-delay:1.9s; animation-duration:4.4s;"></div>
+    <div class="dot y" style="top:86%; left:60%; animation-delay:0.5s; animation-duration:5.9s;"></div>
+    <div class="dot g" style="top:13%; left:54%; animation-delay:2.7s; animation-duration:5s;  "></div>
+    <div class="dot"   style="top:42%; left:92%; animation-delay:0.3s; animation-duration:6.4s;"></div>
+    <div class="dot p" style="top:7%;  left:38%; animation-delay:1.1s; animation-duration:4.6s;"></div>
+  </div>
+
+  <div class="hero__content">
+    <span class="hero__eyebrow">// GAME DESIGNER //</span>
+    <h1 class="hero__title" data-text="TYLER MELTON">TYLER MELTON</h1>
+    <p class="hero__sub">
+      <span class="prefix">&gt;</span>
+      <span id="typingText"></span><span class="cursor"></span>
+    </p>
+    <div class="hero__cta">
+      <a href="projects.html" class="btn btn-c">VIEW PROJECTS</a>
+      <a href="about.html"    class="btn btn-p">ABOUT ME</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span class="scroll-hint__txt">SCROLL</span>
+    <div class="scroll-hint__line"></div>
+  </div>
+</section>
+
+<!-- FEATURED WORK -->
+<section class="featured">
+  <div class="wrap">
+    <div class="featured__hd">
+      <div class="sl">FEATURED WORK</div>
+      <a href="projects.html" class="btn btn-ghost">ALL PROJECTS →</a>
+    </div>
+
+    <div class="grid-3">
+
+      <article class="card" style="opacity:0; animation: fade-up 0.55s ease 0.1s forwards;">
+        <div class="card__stripe stripe-c"></div>
+        <div class="card__img img-1">
+          <span class="card__img-label">NEON<br>DISTRICT</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Neon District</h3>
+          <p class="card__desc">Open-world cyberpunk city in Unreal Engine 5. Built around environmental storytelling and vertical space across four distinct districts.</p>
+          <div class="card__tags">
+            <span class="tag tag-c">LEVEL DESIGN</span>
+            <span class="tag tag-g">UE5</span>
+            <span class="tag tag-p">OPEN WORLD</span>
+          </div>
+        </div>
+        <div class="card__foot">
+          <span class="card__engine">UNREAL ENGINE 5</span>
+          <span class="card__arrow">→</span>
+        </div>
+      </article>
+
+      <article class="card" style="opacity:0; animation: fade-up 0.55s ease 0.22s forwards;">
+        <div class="card__stripe stripe-g"></div>
+        <div class="card__img img-2">
+          <span class="card__img-label">ECHOES<br>OF THE VALE</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Echoes of the Vale</h3>
+          <p class="card__desc">Senior capstone RPG dungeon. Interconnected layouts focused on encounter pacing, environmental rewards, and player discovery.</p>
+          <div class="card__tags">
+            <span class="tag tag-c">LEVEL DESIGN</span>
+            <span class="tag tag-g">UNITY</span>
+            <span class="tag tag-y">RPG</span>
+          </div>
+        </div>
+        <div class="card__foot">
+          <span class="card__engine">UNITY</span>
+          <span class="card__arrow">→</span>
+        </div>
+      </article>
+
+      <article class="card" style="opacity:0; animation: fade-up 0.55s ease 0.34s forwards;">
+        <div class="card__stripe stripe-p"></div>
+        <div class="card__img img-3">
+          <span class="card__img-label">SECTOR<br>SEVEN</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Sector Seven</h3>
+          <p class="card__desc">Competitive FPS arena designed around sightline balance and power-position control. Iterated across 40+ documented playtests.</p>
+          <div class="card__tags">
+            <span class="tag tag-p">FPS / ARENA</span>
+            <span class="tag tag-c">MULTIPLAYER</span>
+            <span class="tag tag-g">UE5</span>
+          </div>
+        </div>
+        <div class="card__foot">
+          <span class="card__engine">UNREAL ENGINE 5</span>
+          <span class="card__arrow">→</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats__grid">
+      <div class="stat">
+        <span class="stat__num">10+</span>
+        <span class="stat__lbl">PROJECTS</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">3</span>
+        <span class="stat__lbl">YEARS DESIGNING</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">2+</span>
+        <span class="stat__lbl">GAME ENGINES</span>
+      </div>
+      <div class="stat">
+        <span class="stat__num">∞</span>
+        <span class="stat__lbl">IDEAS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer__text">
+    TYLER MELTON © 2025 &nbsp;—&nbsp; BUILT WITH <span class="heart">♥</span> &amp; SPACE MONO
+  </p>
+</footer>
+
+<script>
+  const roles = [
+    'Level Designer',
+    'Game Design Generalist',
+    'World Builder',
+    'Systems Designer',
+    'Digital Illustrator'
+  ];
+
+  let ri = 0, ci = 0, del = false;
+  const el = document.getElementById('typingText');
+
+  function type() {
+    const w = roles[ri];
+    el.textContent = del ? w.slice(0, ci - 1) : w.slice(0, ci + 1);
+    del ? ci-- : ci++;
+    let delay = del ? 48 : 88;
+    if (!del && ci === w.length)  { delay = 2300; del = true; }
+    else if (del && ci === 0)     { del = false; ri = (ri + 1) % roles.length; delay = 420; }
+    setTimeout(type, delay);
+  }
+  type();
+</script>
+
+</body>
+</html>

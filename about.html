@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Tyler Melton</title>
+  <meta name="description" content="About Tyler Melton — game designer specializing in level design and digital illustration.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* === ABOUT LAYOUT === */
+    .about-section { padding: 4.5rem 0 6rem; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    /* === SIDEBAR === */
+    .sidebar {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .info-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      opacity: 0;
+      animation: fade-up 0.6s ease 0.1s forwards;
+    }
+
+    .info-panel__name {
+      font-size: 10px;
+      color: var(--bright);
+      margin-bottom: 0.3rem;
+    }
+
+    .info-panel__role {
+      font-family: var(--font-px);
+      font-size: 7px;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      margin-bottom: 1.75rem;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 0.875rem;
+      align-items: flex-start;
+      font-size: 12px;
+    }
+
+    .info-row__lbl {
+      font-family: var(--font-px);
+      font-size: 6px;
+      color: var(--dim);
+      letter-spacing: 1px;
+      min-width: 64px;
+      padding-top: 2px;
+    }
+
+    .info-row__val { color: var(--text); }
+
+    .info-row__status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--green);
+      font-family: var(--font-px);
+      font-size: 7px;
+      letter-spacing: 1px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      box-shadow: var(--gg);
+      flex-shrink: 0;
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    .tools-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      opacity: 0;
+      animation: fade-up 0.6s ease 0.2s forwards;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-top: 1rem;
+    }
+
+    .tool-item {
+      font-family: var(--font-px);
+      font-size: 6px;
+      padding: 7px 6px;
+      border: 1px solid var(--border-b);
+      color: var(--dim);
+      letter-spacing: 1px;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .tool-item:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(0,229,255,.04);
+    }
+
+    /* === MAIN CONTENT === */
+    .about-content {
+      opacity: 0;
+      animation: fade-up 0.6s ease 0.3s forwards;
+    }
+
+    .page-eyebrow {
+      font-family: var(--font-px);
+      font-size: 7px;
+      color: var(--cyan);
+      letter-spacing: 5px;
+      display: block;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-content h1 {
+      font-size: clamp(20px, 3.5vw, 42px);
+      margin-bottom: 2rem;
+    }
+
+    .bio {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+
+    .bio a {
+      color: var(--cyan);
+      border-bottom: 1px solid rgba(0,229,255,.3);
+      transition: border-color 0.2s;
+    }
+
+    .bio a:hover {
+      border-bottom-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* === SKILLS === */
+    .skills-section { margin-top: 3.5rem; }
+
+    /* === TIMELINE === */
+    .exp-section { margin-top: 3.5rem; }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--cyan), var(--border), transparent);
+    }
+
+    .t-item {
+      position: relative;
+      margin-bottom: 2.25rem;
+    }
+
+    .t-item::before {
+      content: '';
+      position: absolute;
+      left: -1.75rem;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .t-item__date {
+      font-family: var(--font-px);
+      font-size: 6.5px;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    .t-item__title {
+      font-family: var(--font-px);
+      font-size: 8.5px;
+      color: var(--bright);
+      margin-bottom: 3px;
+    }
+
+    .t-item__org {
+      font-size: 11px;
+      color: var(--dim);
+      margin-bottom: 8px;
+    }
+
+    .t-item__desc {
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.7;
+    }
+
+    /* === INSTAGRAM CTA === */
+    .instagram-cta {
+      margin-top: 3.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--pink);
+      padding: 1.5rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      transition: background 0.2s;
+    }
+
+    .instagram-cta:hover { background: var(--card-hover); }
+
+    .insta-cta__text {
+      flex: 1;
+    }
+
+    .insta-cta__label {
+      font-family: var(--font-px);
+      font-size: 6px;
+      color: var(--pink);
+      letter-spacing: 3px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .insta-cta__title {
+      font-family: var(--font-px);
+      font-size: 9px;
+      color: var(--bright);
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__brand">
+      <span class="nav__brand-accent">[</span>TM<span class="nav__brand-accent">]</span>
+    </a>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="projects.html">PROJECTS</a></li>
+      <li><a href="about.html" class="active">ABOUT</a></li>
+      <li><a href="contact.html">CONTACT</a></li>
+    </ul>
+    <button class="nav__toggle" aria-label="Toggle menu" onclick="document.getElementById('navLinks').classList.toggle('open')">≡</button>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="wrap">
+    <section class="about-section">
+      <div class="about-grid">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+          <div class="info-panel">
+            <h2 class="info-panel__name">TYLER MELTON</h2>
+            <p class="info-panel__role">GAME DESIGNER</p>
+
+            <div class="info-row">
+              <span class="info-row__lbl">STATUS</span>
+              <span class="info-row__status">
+                <span class="status-dot"></span>AVAILABLE
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="info-row__lbl">FOCUS</span>
+              <span class="info-row__val">Level Design</span>
+            </div>
+            <div class="info-row">
+              <!-- UPDATE: Add your city -->
+              <span class="info-row__lbl">LOCATION</span>
+              <span class="info-row__val">[ Your City, State ]</span>
+            </div>
+            <div class="info-row">
+              <!-- UPDATE: Add your Instagram handle -->
+              <span class="info-row__lbl">INSTAGRAM</span>
+              <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener">@your_handle</a>
+            </div>
+            <div class="info-row">
+              <!-- UPDATE: Add your email -->
+              <span class="info-row__lbl">EMAIL</span>
+              <a href="mailto:your@email.com">your@email.com</a>
+            </div>
+          </div>
+
+          <div class="tools-panel">
+            <div class="sl" style="margin-bottom:.75rem; font-size:6px;">TOOLS &amp; ENGINES</div>
+            <div class="tools-grid">
+              <div class="tool-item">UE5</div>
+              <div class="tool-item">UNITY</div>
+              <div class="tool-item">GODOT</div>
+              <div class="tool-item">BLENDER</div>
+              <div class="tool-item">PHOTOSHOP</div>
+              <div class="tool-item">ILLUSTRATOR</div>
+              <div class="tool-item">PROCREATE</div>
+              <div class="tool-item">FIGMA</div>
+            </div>
+          </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="about-content">
+          <span class="page-eyebrow">// ABOUT ME</span>
+          <h1>HELLO,<br>I'M TYLER.</h1>
+
+          <!--
+            UPDATE: Replace the bio paragraphs below with your own words.
+            Keep the structure — intro, approach, then personal note.
+          -->
+          <p class="bio">
+            I'm a game designer specializing in level design and game systems, with a deep passion for crafting spaces that feel alive — environments that tell stories without a single text box.
+          </p>
+
+          <p class="bio">
+            My work sits at the intersection of spatial design, player psychology, and world-building. I approach every level like a conversation between the environment and the player: designing flow, pacing, and discovery with intention, so that exploration feels earned rather than directed.
+          </p>
+
+          <p class="bio">
+            Outside of level work, I maintain an active
+            <!-- UPDATE: Replace # with your Instagram URL -->
+            <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener">Instagram</a>
+            where I post concept art and digital illustrations — the visual thinking behind worlds I want to build. It's where ideas live before they become levels.
+          </p>
+
+          <!-- Skills -->
+          <div class="skills-section">
+            <div class="sl">SKILLS</div>
+
+            <!-- UPDATE: Adjust percentages to match your actual skill levels -->
+            <div class="skill-bar">
+              <div class="skill-bar__head">
+                <span class="skill-bar__name">LEVEL DESIGN</span>
+                <span class="skill-bar__pct">90%</span>
+              </div>
+              <div class="skill-bar__track">
+                <div class="skill-bar__fill" data-width="90%"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar__head">
+                <span class="skill-bar__name">GAME DESIGN / SYSTEMS</span>
+                <span class="skill-bar__pct">80%</span>
+              </div>
+              <div class="skill-bar__track">
+                <div class="skill-bar__fill" data-width="80%"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar__head">
+                <span class="skill-bar__name">UNREAL ENGINE 5</span>
+                <span class="skill-bar__pct">85%</span>
+              </div>
+              <div class="skill-bar__track">
+                <div class="skill-bar__fill" data-width="85%"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar__head">
+                <span class="skill-bar__name">UNITY</span>
+                <span class="skill-bar__pct">75%</span>
+              </div>
+              <div class="skill-bar__track">
+                <div class="skill-bar__fill" data-width="75%"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar__head">
+                <span class="skill-bar__name">DIGITAL ILLUSTRATION</span>
+                <span class="skill-bar__pct">88%</span>
+              </div>
+              <div class="skill-bar__track">
+                <div class="skill-bar__fill" data-width="88%"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar__head">
+                <span class="skill-bar__name">3D MODELING (BLENDER)</span>
+                <span class="skill-bar__pct">65%</span>
+              </div>
+              <div class="skill-bar__track">
+                <div class="skill-bar__fill" data-width="65%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience Timeline -->
+          <div class="exp-section">
+            <div class="sl">EXPERIENCE</div>
+            <div class="timeline">
+
+              <!--
+                UPDATE: Fill in your actual experience. Add or remove items as needed.
+                Each .t-item is one entry on the timeline.
+              -->
+
+              <div class="t-item">
+                <p class="t-item__date">2024 — PRESENT</p>
+                <p class="t-item__title">[ YOUR CURRENT ROLE / PROJECT ]</p>
+                <p class="t-item__org">[ Organization or "Personal Project" ]</p>
+                <p class="t-item__desc">Brief description of what you're working on right now.</p>
+              </div>
+
+              <div class="t-item">
+                <p class="t-item__date">2023</p>
+                <p class="t-item__title">GAME DESIGN CAPSTONE</p>
+                <p class="t-item__org">[ Your School / Program ]</p>
+                <p class="t-item__desc">Led level design for senior capstone RPG "Echoes of the Vale" — all dungeon layouts, encounter scripting, and playtesting pipeline.</p>
+              </div>
+
+              <div class="t-item">
+                <p class="t-item__date">2022</p>
+                <p class="t-item__title">GAME JAM PARTICIPANT</p>
+                <p class="t-item__org">Global Game Jam &amp; [ Other Jams ]</p>
+                <p class="t-item__desc">Shipped 3 playable prototypes across 48-hour game jams, designing solo and in small teams under tight constraints.</p>
+              </div>
+
+              <div class="t-item">
+                <p class="t-item__date">2021</p>
+                <p class="t-item__title">[ EARLIER EXPERIENCE ]</p>
+                <p class="t-item__org">[ Where ]</p>
+                <p class="t-item__desc">[ What you did there ]</p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Instagram CTA -->
+          <!-- UPDATE: Replace YOUR_HANDLE with your actual handle -->
+          <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener" class="instagram-cta">
+            <div class="insta-cta__text">
+              <span class="insta-cta__label">// INSTAGRAM</span>
+              <p class="insta-cta__title">SEE MY CONCEPT &amp; ILLUSTRATION WORK →</p>
+            </div>
+            <span class="tag tag-p">@YOUR_HANDLE</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p class="footer__text">
+    TYLER MELTON © 2025 &nbsp;—&nbsp; BUILT WITH <span class="heart">♥</span> &amp; SPACE MONO
+  </p>
+</footer>
+
+<script>
+  // Animate skill bars when scrolled into view
+  const bars = document.querySelectorAll('.skill-bar__fill');
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.dataset.width;
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  bars.forEach(b => obs.observe(b));
+</script>
+
+</body>
+</html>
